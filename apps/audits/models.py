@@ -346,7 +346,7 @@ class UserLoginLog(models.Model):
     @staticmethod
     def filter_queryset_by_org(queryset):
         from audits.utils import construct_userlogin_usernames
-        if current_org.is_root() or not settings.XPACK_ENABLED:
+        if current_org.is_root() or not settings.XPACK_FEATURES_ENABLED:
             return queryset
         user_queryset = current_org.get_members()
         users = construct_userlogin_usernames(user_queryset)

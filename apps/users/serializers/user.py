@@ -342,7 +342,7 @@ class UserSerializer(
             return
         open_source = ["local", "ldap", "cas"]
         choices = dict(source.choices)
-        if not settings.XPACK_ENABLED:
+        if not settings.XPACK_FEATURES_ENABLED:
             choices = {k: v for k, v in choices.items() if k in open_source}
         source.choices = list(choices.items())
 

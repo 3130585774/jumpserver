@@ -46,7 +46,7 @@ __all__ = [
 
 
 def get_license_asset_limit():
-    if not settings.XPACK_ENABLED:
+    if not settings.XPACK_FEATURES_ENABLED:
         return 0
 
     try:
@@ -54,7 +54,9 @@ def get_license_asset_limit():
         count = get_license_asset_count()
         return count
     except ImportError:
-        return 0
+        # 无限制模式：未安装 xpack 时不再返回 0（否则会封死资产创建），
+        # 直接视为无上限
+        return 2 ** 63 - 1
 
 
 class AssetFilterSet(BaseFilterSet):

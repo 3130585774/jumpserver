@@ -487,7 +487,7 @@ class Protocol(ChoicesMixin, models.TextChoices):
     @cached_method(ttl=600)
     def protocols(cls):
         protocols = []
-        xpack_enabled = settings.XPACK_ENABLED
+        xpack_enabled = settings.XPACK_FEATURES_ENABLED
         for protocol, config in cls.settings().items():
             if not xpack_enabled and config.get('xpack', False):
                 continue

@@ -148,7 +148,7 @@ class RoleBinding(JMSBaseModel):
         else:
             all_orgs = Organization.objects.all()
 
-        if not settings.XPACK_ENABLED:
+        if not settings.XPACK_FEATURES_ENABLED:
             all_orgs = all_orgs.filter(id=Organization.DEFAULT_ID)
 
         # 有系统级别的绑定，就代表在所有组织有这个权限

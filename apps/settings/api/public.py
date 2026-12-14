@@ -25,7 +25,8 @@ class OpenPublicSettingApi(generics.RetrieveAPIView):
 
     def get_object(self):
         return {
-            "XPACK_ENABLED": settings.XPACK_ENABLED,
+            "XPACK_ENABLED": settings.XPACK_FEATURES_ENABLED,
+            "XPACK_FEATURES_ENABLED": settings.XPACK_FEATURES_ENABLED,
             "INTERFACE": self.interface_setting,
             "LANGUAGES":  [
                 {

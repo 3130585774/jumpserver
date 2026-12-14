@@ -35,7 +35,7 @@ def perform_import(category, util_server):
     util_import = LDAPImportUtil(category)
     users = util_server.search()
 
-    if settings.XPACK_ENABLED:
+    if settings.XPACK_FEATURES_ENABLED:
         org_ids = getattr(settings, f"AUTH_{category.upper()}_SYNC_ORG_IDS")
         default_org = None
     else:

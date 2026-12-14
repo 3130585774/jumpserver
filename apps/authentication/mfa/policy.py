@@ -20,7 +20,7 @@ def get_mfa_method_status():
         backend.name: backend
         for backend in map(import_string, settings.MFA_BACKENDS)
     }
-    enterprise = bool(settings.XPACK_ENABLED and settings.XPACK_LICENSE_IS_VALID)
+    enterprise = bool(settings.XPACK_FEATURES_ENABLED and settings.XPACK_LICENSE_IS_VALID)
     allowed = get_allowed_mfa_types()
     methods = []
     for value, label in MFAType.choices:

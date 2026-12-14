@@ -40,7 +40,7 @@ def get_org_from_request(request):
         # 内置组织直接返回
         return org
 
-    if not settings.XPACK_ENABLED:
+    if not settings.XPACK_FEATURES_ENABLED:
         # 社区版用户只能使用默认组织
         return Organization.default()
 
